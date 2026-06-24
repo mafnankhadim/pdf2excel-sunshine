@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# LibreOffice/Excel lock files
+.~lock.*#
+
+# PRIVATE: original sheet with real license/contractor data — do NOT publish.
+# The app uses the blanked public/template.xlsx instead.
+/CONNECTION SHEET.xlsx
