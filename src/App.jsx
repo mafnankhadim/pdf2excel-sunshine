@@ -20,31 +20,38 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <img src={logo} alt="Sunshine Electric Works logo" className="header__logo" />
-        <h1>Sunshine Electric Works</h1>
+        <div className="header__bar">
+          <img src={logo} alt="Sunshine Electric Works logo" className="header__logo" />
+          <div className="header__titles">
+            <h1>Sunshine Electric Works</h1>
+            <p className="header__tagline">Government Electrical Contractor</p>
+          </div>
+        </div>
       </header>
 
-      <nav className="toolnav" role="tablist" aria-label="Tools">
-        {tabs.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tool === id}
-            className={`toolnav__btn ${tool === id ? 'is-active' : ''}`}
-            onClick={() => setTool(id)}
-          >
-            <Icon size={18} /> {label}
-          </button>
-        ))}
-      </nav>
+      <div className="toolnav-wrap">
+        <nav className="toolnav" role="tablist" aria-label="Tools">
+          {tabs.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tool === id}
+              className={`toolnav__btn ${tool === id ? 'is-active' : ''}`}
+              onClick={() => setTool(id)}
+            >
+              <Icon size={18} /> {label}
+            </button>
+          ))}
+        </nav>
+      </div>
 
       <main className="container">
         {tool === TOOLS.SHEET ? <ConnectionSheetTool /> : <ImageToPdf />}
       </main>
 
       <footer className="footer">
-        <small>Files are processed in your browser — nothing is uploaded.</small>
+        <small>🔒 Files are processed in your browser — nothing is uploaded.</small>
       </footer>
     </div>
   )

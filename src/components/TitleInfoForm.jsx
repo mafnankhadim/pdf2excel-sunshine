@@ -1,4 +1,3 @@
-import { Lock } from 'lucide-react'
 import { TITLE_FIELDS } from '../constants'
 
 /**
@@ -13,10 +12,7 @@ import { TITLE_FIELDS } from '../constants'
  */
 export default function TitleInfoForm({ values, onChange, disabled }) {
   return (
-    <div className="card">
-      <h3 className="card__title">
-        <Lock size={15} /> Header details (private)
-      </h3>
+    <>
       <div className="titleform">
         {TITLE_FIELDS.map((f) => (
           <label key={f.key} className="titleform__field">
@@ -42,6 +38,6 @@ export default function TitleInfoForm({ values, onChange, disabled }) {
         Leave a field blank to keep an uploaded file's existing value (or to
         leave it empty). These are not saved or shared with other users.
       </p>
-    </div>
+    </>
   )
 }

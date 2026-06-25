@@ -8,12 +8,13 @@ import {
   AlertTriangle,
 } from 'lucide-react'
 import { useImagePdf } from '../hooks/useImagePdf'
+import Section from './Section'
 import FileUploader from './FileUploader'
 import StatusBanner from './StatusBanner'
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`
 
-/** Tool: convert images to compressed (<300KB) PDFs, download one or all. */
+/** Convert images to compressed (<300KB) PDFs — guided step-by-step flow. */
 export default function ImageToPdf() {
   const {
     items,
@@ -29,26 +30,30 @@ export default function ImageToPdf() {
   } = useImagePdf()
 
   const hasItems = items.length > 0
+  const limitKb = Math.round(maxBytes / 1024)
 
   return (
     <>
-      <p className="tool-intro">
-        Convert images to PDF — each compressed under {Math.round(maxBytes / 1024)} KB.
-        Upload several and download them one by one or all together.
-      </p>
+      <Section
+        step={1}
+        title="Upload images"
+        subtitle={`Each image becomes its own PDF, compressed under ${limitKb} KB.`}
+      >
+        <FileUploader
+          onFiles={addImages}
+          accept="image/*"
+          hint="Upload images (PNG, JPG…) to convert to PDF"
+          disabled={isBusy}
+        />
+        <StatusBanner status={status} />
+      </Section>
 
-      <FileUploader
-        onFiles={addImages}
-        accept="image/*"
-        hint="Upload images (PNG, JPG…) to convert to PDF"
-        disabled={isBusy}
-      />
-
-      <StatusBanner status={status} />
-
-      {hasItems && (
-        <div className="card">
-          <h3 className="card__title">Images ({items.length})</h3>
+      <Section
+        step={2}
+        title="Your PDFs"
+        subtitle="Download each one, or grab them all together as a ZIP."
+      >
+        {hasItems ? (
           <ul className="filelist">
             {items.map((item) => (
               <li key={item.key} className="filelist__item">
@@ -105,31 +110,37 @@ export default function ImageToPdf() {
               </li>
             ))}
           </ul>
-        </div>
-      )}
+        ) : (
+          <p className="empty">No images yet. Upload some in step 1 to convert them.</p>
+        )}
+      </Section>
 
-      <div className="actions">
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={downloadAll}
-          disabled={readyCount === 0 || isBusy}
-        >
-          <DownloadCloud size={18} />
-          {readyCount > 1
-            ? `Download all (${readyCount}) as ZIP`
-            : 'Download all'}
-        </button>
-        {hasItems && (
+      <div className="actionbar">
+        <div className="actionbar__summary">
+          <strong>{readyCount}</strong> PDF{readyCount === 1 ? '' : 's'} ready
+          {isBusy && <span className="actionbar__hint"> · converting…</span>}
+        </div>
+        <div className="actionbar__buttons">
+          {hasItems && (
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={reset}
+              disabled={isBusy}
+            >
+              <RotateCcw size={18} /> Clear
+            </button>
+          )}
           <button
             type="button"
-            className="btn btn--ghost"
-            onClick={reset}
-            disabled={isBusy}
+            className="btn btn--primary"
+            onClick={downloadAll}
+            disabled={readyCount === 0 || isBusy}
           >
-            <RotateCcw size={18} /> Clear all
+            <DownloadCloud size={18} />
+            {readyCount > 1 ? `Download all (${readyCount}) ZIP` : 'Download'}
           </button>
-        )}
+        </div>
       </div>
     </>
   )
